@@ -122,7 +122,7 @@ export const rules: RuleSectionData[] = [
     color: 'purple',
     title: "Multicuentas",
     intro:
-      "Cada jugador podrá utilizar como máximo dos cuentas. Las multicuentas no podrán utilizarse simultáneamente, independientemente del dispositivo o conexión utilizada.",
+      "Cada jugador podrá utilizar como máximo dos cuentas. Las multicuentas no podrán utilizarse simultáneamente, independientemente del dispositivo o conexión utilizada, salvo que ambas cuentas tengan rango LETAL o LETAL+.",
     groups: [
       {
         intro: "Está prohibido utilizar multicuentas para:",
@@ -146,7 +146,6 @@ export const rules: RuleSectionData[] = [
         infraction: "Uso indebido de multicuentas",
         penalty: "Baneo 10 días",
         level: "ban",
-        detail: "Excepción: se permite la conexión simultánea de dos cuentas cuando ambas tienen rango LETAL o LETAL+.",
       },
       {
         infraction: "Beneficios obtenidos con multicuentas",
@@ -240,26 +239,26 @@ export const rules: RuleSectionData[] = [
     color: 'amber',
     title: "Estafas",
     intro:
-      "Todos los intercambios realizados fuera de los sistemas oficiales del servidor serán responsabilidad exclusiva de los jugadores.",
+      "Está prohibido estafar a otros jugadores. Cuando se acredite una estafa con pruebas suficientes, el responsable deberá devolver los objetos o bienes obtenidos de forma fraudulenta.",
     groups: [
       {
-        intro: "El staff no devolverá objetos, dinero o recompensas perdidas por:",
+        intro: "Esto se aplica a:",
         points: [
           "Intercambios manuales.",
           "Préstamos.",
-          "Acuerdos verbales.",
+          "Acuerdos entre jugadores.",
           "Promesas de pago.",
-          "Negocios realizados fuera del servidor.",
+          "Ventas fraudulentas en la casa de subastas (/ah).",
         ],
       },
     ],
-    outro: "Se recomienda utilizar únicamente los sistemas oficiales de comercio.",
+    outro: "Se recomienda utilizar los sistemas oficiales de comercio y guardar pruebas de cualquier acuerdo.",
     sanctions: [
       {
         infraction: "Estafas en intercambios y acuerdos",
         penalty: "Devolución o baneo",
         level: "ban",
-        detail: "El responsable deberá devolver lo obtenido. Si se niega, se le impondrá un baneo cuya duración dependerá del valor de los bienes y de la gravedad de la estafa. El staff solo intervendrá si existen pruebas suficientes.",
+        detail: "Si el responsable se niega a devolver lo obtenido, se le impondrá un baneo cuya duración dependerá del valor de los bienes y de la gravedad de la estafa.",
       },
       {
         infraction: "Estafas en la casa de subastas (/ah)",
@@ -275,7 +274,7 @@ export const rules: RuleSectionData[] = [
     color: 'green',
     title: "RMT (Real Money Trading)",
     intro:
-      "Queda totalmente prohibido comprar, vender, intercambiar o promocionar cualquier elemento del servidor por dinero real o bienes con valor económico.",
+      "Queda totalmente prohibido anunciar, ofrecer, comprar o vender cualquier elemento del servidor a cambio de dinero real o equivalentes entre jugadores.",
     groups: [
       {
         intro: "Esto incluye:",
