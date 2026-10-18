@@ -7,6 +7,16 @@ export interface RulePointGroup {
   points: string[];
 }
 
+export type SanctionLevel = "warn" | "mute" | "ban" | "perm" | "other";
+
+export interface Sanction {
+  infraction: string;
+  penalty: string;
+  level: SanctionLevel;
+  /** Aclaración o ampliación de la sanción */
+  detail?: string;
+}
+
 export interface RuleSectionData {
   number: string;
   slug: string;
@@ -24,6 +34,7 @@ export interface RuleSectionData {
     forbidden: string[];
     note?: string;
   };
+  sanctions?: Sanction[];
 }
 
 export const rules: RuleSectionData[] = [
@@ -48,6 +59,31 @@ export const rules: RuleSectionData[] = [
     ],
     outro:
       "El staff podrá intervenir cuando una conducta afecte la convivencia del servidor.",
+    sanctions: [
+      {
+        infraction: "Insultos y faltas de respeto",
+        penalty: "Advertencia",
+        level: "warn",
+      },
+      {
+        infraction: "Provocaciones, discusiones y toxicidad",
+        penalty: "Advertencia",
+        level: "warn",
+        detail: "Expresiones habituales como «gg ez» no son sancionables por sí solas.",
+      },
+      {
+        infraction: "Acoso, intimidación y hostigamiento",
+        penalty: "Mute 1 día",
+        level: "mute",
+        detail: "Si el acoso continúa mediante mensajes privados de Discord, se aplicará un baneo en lugar de un mute, con una duración según la gravedad del caso.",
+      },
+      {
+        infraction: "Amenazas graves y expresiones discriminatorias",
+        penalty: "Baneo 15 días",
+        level: "ban",
+        detail: "Cuando la gravedad lo justifique, podrá imponerse un baneo permanente desde la primera infracción.",
+      },
+    ],
   },
   {
     number: "02",
@@ -71,6 +107,13 @@ export const rules: RuleSectionData[] = [
     ],
     outro:
       "Permanecer conectado sin jugar está permitido únicamente si el jugador no utiliza ningún método para evitar ser detectado como AFK.",
+    sanctions: [
+      {
+        infraction: "Sistemas anti-AFK",
+        penalty: "Baneo 3 días",
+        level: "ban",
+      },
+    ],
   },
   {
     number: "03",
@@ -98,6 +141,25 @@ export const rules: RuleSectionData[] = [
     ],
     outro:
       "El uso de una segunda cuenta deberá tener un propósito legítimo y nunca podrá proporcionar una ventaja injusta.",
+    sanctions: [
+      {
+        infraction: "Uso indebido de multicuentas",
+        penalty: "Baneo 10 días",
+        level: "ban",
+        detail: "Excepción: se permite la conexión simultánea de dos cuentas cuando ambas tienen rango LETAL o LETAL+.",
+      },
+      {
+        infraction: "Beneficios obtenidos con multicuentas",
+        penalty: "Baneo 30 días",
+        level: "ban",
+      },
+      {
+        infraction: "Evasión de sanciones",
+        penalty: "+15 días a la sanción original",
+        level: "ban",
+        detail: "Si la sanción original es permanente, seguirá siendo permanente.",
+      },
+    ],
   },
   {
     number: "04",
@@ -123,6 +185,18 @@ export const rules: RuleSectionData[] = [
     ],
     outro:
       "También se consideran ilegales los dispositivos físicos con funciones turbo o repetición automática.",
+    sanctions: [
+      {
+        infraction: "Automatización de acciones",
+        penalty: "Baneo 30 días",
+        level: "ban",
+      },
+      {
+        infraction: "Autoclickers y macros en PvP",
+        penalty: "Baneo 30 días",
+        level: "ban",
+      },
+    ],
   },
   {
     number: "05",
@@ -145,6 +219,19 @@ export const rules: RuleSectionData[] = [
       },
     ],
     outro: "El PvP deberá desarrollarse de forma justa.",
+    sanctions: [
+      {
+        infraction: "TPAKill, TrapKill y SpawnKill",
+        penalty: "Baneo 15 días",
+        level: "ban",
+        detail: "El infractor deberá devolver todos los objetos obtenidos. Negarse a devolverlos podrá aumentar la duración del baneo.",
+      },
+      {
+        infraction: "Abuso de barreras durante el combate",
+        penalty: "Baneo 3 días",
+        level: "ban",
+      },
+    ],
   },
   {
     number: "06",
@@ -167,6 +254,19 @@ export const rules: RuleSectionData[] = [
       },
     ],
     outro: "Se recomienda utilizar únicamente los sistemas oficiales de comercio.",
+    sanctions: [
+      {
+        infraction: "Estafas en intercambios y acuerdos",
+        penalty: "Devolución o baneo",
+        level: "ban",
+        detail: "El responsable deberá devolver lo obtenido. Si se niega, se le impondrá un baneo cuya duración dependerá del valor de los bienes y de la gravedad de la estafa. El staff solo intervendrá si existen pruebas suficientes.",
+      },
+      {
+        infraction: "Estafas en la casa de subastas (/ah)",
+        penalty: "Baneo 15 días",
+        level: "ban",
+      },
+    ],
   },
   {
     number: "07",
@@ -193,6 +293,14 @@ export const rules: RuleSectionData[] = [
     ],
     outro:
       "La participación directa o indirecta en este tipo de transacciones será sancionada.",
+    sanctions: [
+      {
+        infraction: "Comercio con dinero real (RMT)",
+        penalty: "Baneo permanente",
+        level: "perm",
+        detail: "Excepción: se permiten los intercambios de artículos de la tienda oficial y las mejoras de rango a cambio de objetos o favores dentro del servidor, siempre que no exista un pago de dinero real entre jugadores.",
+      },
+    ],
   },
   {
     number: "08",
@@ -230,6 +338,30 @@ export const rules: RuleSectionData[] = [
     },
     outro:
       "Si un mod automatiza acciones o proporciona información que normalmente el juego no ofrece, podrá considerarse ilegal aunque no aparezca expresamente en esta lista.",
+    sanctions: [
+      {
+        infraction: "X-Ray y FreeCam con ventaja",
+        penalty: "Baneo 30 días",
+        level: "ban",
+      },
+      {
+        infraction: "Hacks de combate (KillAura, Reach, Velocity, TriggerBot…)",
+        penalty: "Baneo 60 días o permanente",
+        level: "perm",
+        detail: "Según la gravedad.",
+      },
+      {
+        infraction: "Modificaciones automáticas (AutoTotem, AutoArmor, AutoMine, Easy Place…)",
+        penalty: "Baneo 25 días",
+        level: "ban",
+      },
+      {
+        infraction: "Negativa a SS o detección de trampas",
+        penalty: "Baneo 30 días o permanente",
+        level: "perm",
+        detail: "Según la gravedad.",
+      },
+    ],
   },
   {
     number: "09",
@@ -254,6 +386,25 @@ export const rules: RuleSectionData[] = [
     ],
     outro:
       "Todo bug deberá reportarse al staff tan pronto como sea posible. No reportar un bug mientras se obtiene beneficio de él también constituye una infracción.",
+    sanctions: [
+      {
+        infraction: "Explotación deliberada de bugs y glitches",
+        penalty: "Baneo 30 días",
+        level: "ban",
+        detail: "Ampliable según la gravedad.",
+      },
+      {
+        infraction: "Duplicación de recursos, objetos o dinero (dupe)",
+        penalty: "Baneo permanente",
+        level: "perm",
+      },
+      {
+        infraction: "Difusión de exploits",
+        penalty: "Baneo permanente",
+        level: "perm",
+        detail: "En los casos graves.",
+      },
+    ],
   },
   {
     number: "10",
@@ -273,6 +424,25 @@ export const rules: RuleSectionData[] = [
           "Repetir mensajes de forma excesiva.",
           "Saturar el chat con símbolos, mayúsculas o caracteres repetitivos.",
         ],
+      },
+    ],
+    sanctions: [
+      {
+        infraction: "Spam, flood y abuso del chat",
+        penalty: "Mute 1 día",
+        level: "mute",
+      },
+      {
+        infraction: "Autopromoción y enlaces no autorizados",
+        penalty: "Baneo 7 días",
+        level: "ban",
+        detail: "Ampliable según el contenido y la gravedad del enlace.",
+      },
+      {
+        infraction: "Publicidad de otros servidores",
+        penalty: "Baneo 3 días",
+        level: "ban",
+        detail: "Podrá aplicarse un baneo permanente si se acredita que la finalidad principal es captar jugadores para otro servidor.",
       },
     ],
   },
@@ -295,6 +465,26 @@ export const rules: RuleSectionData[] = [
       },
     ],
     outro: "Todo acceso a propiedades ajenas requiere autorización del propietario.",
+    sanctions: [
+      {
+        infraction: "Robo de pertenencias",
+        penalty: "Baneo 7 días",
+        level: "ban",
+        detail: "Ampliable según la cantidad y el valor de lo robado. Los objetos sustraídos deberán ser devueltos a su propietario.",
+      },
+      {
+        infraction: "Destrucción de construcciones y terrenos ajenos",
+        penalty: "Baneo 7 días",
+        level: "ban",
+        detail: "También es sancionable destruir intencionadamente los alrededores de una construcción protegida para perjudicar a su propietario.",
+      },
+      {
+        infraction: "Grief masivo",
+        penalty: "Baneo permanente",
+        level: "perm",
+        detail: "Se aplica exclusivamente a la destrucción deliberada y a gran escala que provoque daños especialmente graves.",
+      },
+    ],
   },
   {
     number: "12",
@@ -362,6 +552,26 @@ export const rules: RuleSectionData[] = [
     ],
     outro:
       "El staff podrá solicitar modificaciones o retirar construcciones que perjudiquen la estabilidad del servidor.",
+    sanctions: [
+      {
+        infraction: "Construcciones ofensivas o inapropiadas",
+        penalty: "Baneo 7 días",
+        level: "ban",
+        detail: "Podrá incrementarse según la gravedad del contenido, el tamaño o la cantidad de construcciones.",
+      },
+      {
+        infraction: "Máquinas o granjas diseñadas para provocar lag",
+        penalty: "Baneo 30 días",
+        level: "ban",
+        detail: "En los casos especialmente graves podrá aplicarse un baneo permanente por IP.",
+      },
+      {
+        infraction: "Construcciones que provocan lag involuntariamente",
+        penalty: "Advertencia",
+        level: "warn",
+        detail: "El propietario deberá corregir el problema tras recibir una indicación del staff.",
+      },
+    ],
   },
   {
     number: "15",
@@ -387,6 +597,18 @@ export const rules: RuleSectionData[] = [
         ],
       },
     ],
+    sanctions: [
+      {
+        infraction: "Contenido explícito en skins, carteles o libros",
+        penalty: "Baneo 7 días",
+        level: "ban",
+      },
+      {
+        infraction: "Contenido racista, xenófobo o que promueva el odio",
+        penalty: "Baneo 30 días",
+        level: "ban",
+      },
+    ],
   },
   {
     number: "16",
@@ -402,6 +624,20 @@ export const rules: RuleSectionData[] = [
           "Toda sanción deberá fundamentarse en estas normas o en conductas que, aun no estando descritas de forma literal, representen un abuso evidente, otorguen ventajas injustas o perjudiquen gravemente la experiencia de la comunidad.",
           "Las decisiones del staff podrán ser apeladas mediante los canales oficiales, siempre con respeto.",
         ],
+      },
+    ],
+    sanctions: [
+      {
+        infraction: "Desobediencia de instrucciones del staff",
+        penalty: "Agravante",
+        level: "other",
+        detail: "Desobedecer deliberadamente instrucciones legítimas del staff podrá justificar el aumento de la sanción correspondiente.",
+      },
+      {
+        infraction: "Obstrucción de investigaciones",
+        penalty: "Sancionable",
+        level: "other",
+        detail: "Podrá sancionarse incluso si el jugador no está directamente implicado en los hechos investigados.",
       },
     ],
   },

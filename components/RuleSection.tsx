@@ -3,7 +3,7 @@
 import { InView } from "@/components/motion-primitives/in-view";
 import { RuleIcon } from "@/components/icons";
 import { categoryColors } from "@/lib/category-colors";
-import type { RuleSectionData } from "@/data/rules";
+import type { RuleSectionData, Sanction, SanctionLevel } from "@/data/rules";
 
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -56,6 +56,42 @@ function RuleList({
           </InView>
         ))}
       </InView>
+    </div>
+  );
+}
+
+const levelBadge: Record<SanctionLevel, string> = {
+  warn: "bg-amber-tint text-amber",
+  mute: "bg-blue-tint text-blue",
+  ban: "bg-acid-tint text-acid-glow",
+  perm: "bg-acid text-cream",
+  other: "bg-cream-border text-ink-muted",
+};
+
+function SanctionList({ sanctions }: { sanctions: Sanction[] }) {
+  return (
+    <div className="mt-7 rounded-2xl border-2 border-cream-border bg-cream-soft p-5">
+      <p className="flex items-center gap-2 font-display text-xs font-extrabold uppercase tracking-widest text-ink-muted">
+        <RuleIcon icon="gavel" className="h-4 w-4" />
+        Sanciones
+      </p>
+      <ul className="mt-4 divide-y divide-cream-border">
+        {sanctions.map((s) => (
+          <li key={s.infraction} className="py-3 first:pt-0 last:pb-0">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+              <span className="text-[15px] font-bold leading-relaxed text-ink">{s.infraction}</span>
+              <span
+                className={`w-fit flex-none whitespace-nowrap rounded-full px-3 py-1 font-mono text-xs font-bold ${levelBadge[s.level]}`}
+              >
+                {s.penalty}
+              </span>
+            </div>
+            {s.detail && (
+              <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink-muted">{s.detail}</p>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -126,6 +162,8 @@ export function RuleSection({ rule }: { rule: RuleSectionData }) {
             </div>
           </div>
         )}
+
+        {rule.sanctions && rule.sanctions.length > 0 && <SanctionList sanctions={rule.sanctions} />}
 
         {rule.outro && (
           <div className={`mt-7 flex gap-3 rounded-2xl ${c.tint} p-4`}>
