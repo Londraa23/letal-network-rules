@@ -640,4 +640,96 @@ export const rules: RuleSectionData[] = [
       },
     ],
   },
+  {
+    number: "17",
+    slug: "gens-op",
+    icon: 'coin',
+    color: 'amber',
+    title: "Gens OP",
+    intro:
+      "Normas propias de la modalidad Gens OP. Se suman a todas las anteriores, que también se aplican dentro de Gens.",
+    groups: [
+      {
+        intro: "Ausencia (AFK):",
+        points: [
+          "Quedarse ausente está permitido: tus generadores siguen produciendo, pero al 10 %.",
+          "Está prohibido simular actividad para conservar la producción completa o para sumar horas de renacer, racha o puntos del pase.",
+        ],
+      },
+      {
+        intro: "Macros y automatización:",
+        points: [
+          "Está prohibido automatizar la azada, la minería, las ventas, las dungeons o la recogida de premios.",
+          "Está prohibido usar programas que respondan por ti al Reto del Chat o a cualquier otro evento.",
+        ],
+      },
+      {
+        intro: "Segundas cuentas. Está prohibido utilizarlas para:",
+        points: [
+          "Pasar dinero, generadores, llaves u objetos a tu cuenta principal.",
+          "Cobrar dos veces la racha, las recompensas diarias, la meta semanal o los premios del clan.",
+          "Entrar en la clasificación semanal o quitarle el puesto a otro jugador.",
+        ],
+      },
+      {
+        intro: "KOTH, clanes y clasificación:",
+        points: [
+          "Está prohibido pactar quién gana el KOTH, el Suministro o una guerra de clanes.",
+          "Está prohibido dejarse matar o regalar puntos para subir a otro jugador o clan.",
+        ],
+      },
+      {
+        intro: "Fallos del juego:",
+        points: [
+          "Está prohibido duplicar generadores, llaves u objetos.",
+          "Está prohibido aprovechar errores al renacer, vender, tradear o reclamar premios. Si encuentras uno, avisa al staff.",
+        ],
+      },
+      {
+        intro: "Compraventa e intercambios:",
+        points: [
+          "Está prohibido vender generadores, gemas, llaves, islas o cuentas por dinero real.",
+          "Los intercambios por objetos del servidor están permitidos. Usa los sistemas oficiales de comercio y guarda pruebas.",
+        ],
+      },
+    ],
+    outro:
+      "Además de la sanción, el staff podrá retirar el dinero, los generadores, los puntos y los premios conseguidos de forma ilegal, y excluir al jugador de la clasificación.",
+    sanctions: [
+      {
+        infraction: "Simular actividad para no figurar como ausente",
+        penalty: "Baneo 3 días",
+        level: "ban",
+        detail: "Si se hace con macros o autoclick, se aplica la sanción de automatización.",
+      },
+      {
+        infraction: "Macros, autoclick y automatización",
+        penalty: "Baneo 30 días",
+        level: "ban",
+      },
+      {
+        infraction: "Uso indebido de segundas cuentas",
+        penalty: "Baneo 10 días",
+        level: "ban",
+        detail: "Si se han obtenido beneficios con ellas, el baneo será de 30 días.",
+      },
+      {
+        infraction: "Amañar KOTH, eventos, clanes o clasificación",
+        penalty: "Descalificación",
+        level: "other",
+        detail: "Se retirarán los premios. El staff podrá añadir un baneo según la gravedad y la reincidencia.",
+      },
+      {
+        infraction: "Aprovechar fallos del juego",
+        penalty: "Baneo 30 días",
+        level: "ban",
+        detail: "La duplicación de objetos, generadores o llaves se castiga con baneo permanente.",
+      },
+      {
+        infraction: "Venta por dinero real",
+        penalty: "Baneo permanente",
+        level: "perm",
+      },
+    ],
+  },
 ];
